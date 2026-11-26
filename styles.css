@@ -314,6 +314,32 @@ a:hover {
   letter-spacing: -0.02em;
 }
 
+.hero__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  list-style: none;
+}
+
+.hero__roles li {
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--rule));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--accent);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  font-weight: 650;
+  font-stretch: 108%;
+  line-height: 1.3;
+}
+
+.hero__roles + .hero__role {
+  margin-top: 16px;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
 .hero__role {
   margin-top: 22px;
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
@@ -987,6 +1013,24 @@ a:hover {
   color: var(--muted);
 }
 
+.ai-case__shot {
+  margin-top: 28px;
+  perspective: 1400px;
+}
+
+.ai-case__shot .frame {
+  --turn: -6deg;
+  margin-bottom: 0;
+}
+
+.ai-case__shot:hover .frame {
+  transform: rotateY(0) rotateX(0) translateY(-6px);
+}
+
+.ai-case__shot .frame img {
+  aspect-ratio: 16 / 10;
+}
+
 .ai-features {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1006,17 +1050,25 @@ a:hover {
 
 .ai-feature__icon,
 .ai-mini__icon {
-  display: block;
-  width: 28px;
-  height: 28px;
-  padding: 5px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
   color: var(--accent);
 }
 
+.ai-feature__icon svg,
+.ai-mini__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
 .ai-feature__title {
-  margin-top: 12px;
+  margin: 12px 0 0;
+  line-height: 1.3;
   font-size: 1.0625rem;
   font-weight: 700;
   font-stretch: 110%;
@@ -1061,6 +1113,10 @@ a:hover {
 @media (max-width: 900px) {
   .ai-case {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ai-case__shot .frame {
+    transform: none;
   }
 }
 

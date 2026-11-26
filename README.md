@@ -10,6 +10,8 @@ A single static page: `index.html`, `styles.css`, `main.js` and `assets/`. No bu
   - `Hakeem_PA_AI_ML_Engineer_Resume.pdf` (the main "Download AI/ML résumé" button)
   - `Hakeem_PA_Senior_Frontend_Engineer_Resume.pdf` (the "Frontend résumé" links)
   - `Hakeem_PA_Full_Stack_Engineer_Resume.pdf` (the "Full-stack résumé" links)
+
+  All three are built from `resume-src/`: edit the text in `resume-src/resumes.py`, then run `python resume-src/build.py`. It prints single-column, text-based PDFs (ATS friendly) with headless Chrome or Edge into `assets/`.
 - **Photo:** replace `assets/photo.jpg` with a square-ish image about 600 px wide, compressed (for example with squoosh.app). The page shows it at 290 px, and a large file slows the first paint.
 - **Colours and fonts:** they're the variables at the top of `styles.css`. The dark theme repeats the same variables twice, once for the system setting and once for the toggle, so change both blocks.
 
