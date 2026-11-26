@@ -6,9 +6,10 @@ A single static page: `index.html`, `styles.css`, `main.js` and `assets/`. No bu
 
 - **Text:** everything lives in `index.html`, one `<section>` per block (Experience, Selected work, Skills, Recognition and certifications, Education and languages, Contact).
 - **Career chart:** each role is an `<li class="role">` with `data-start` / `data-end` in `YYYY-MM` form (`data-end="present"` for the current job). `main.js` recalculates the bar lengths, durations and year axis from those dates every time the page loads. The inline `--from` / `--to` numbers are only a fallback for when JavaScript is off.
-- **Résumé downloads:** the buttons expect exactly these two files in `assets/`:
-  - `Hakeem_PA_Senior_Frontend_Engineer_Resume.pdf` (the main button)
-  - `Hakeem_PA_Full_Stack_Engineer_Resume.pdf` (the "Full-stack version" links)
+- **Résumé downloads:** the buttons expect exactly these three files in `assets/`:
+  - `Hakeem_PA_AI_ML_Engineer_Resume.pdf` (the main "Download AI/ML résumé" button)
+  - `Hakeem_PA_Senior_Frontend_Engineer_Resume.pdf` (the "Frontend résumé" links)
+  - `Hakeem_PA_Full_Stack_Engineer_Resume.pdf` (the "Full-stack résumé" links)
 - **Photo:** replace `assets/photo.jpg` with a square-ish image about 600 px wide, compressed (for example with squoosh.app). The page shows it at 290 px, and a large file slows the first paint.
 - **Colours and fonts:** they're the variables at the top of `styles.css`. The dark theme repeats the same variables twice, once for the system setting and once for the toggle, so change both blocks.
 
