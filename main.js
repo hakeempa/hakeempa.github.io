@@ -164,6 +164,57 @@
     }
   }
 
+  // 3D tilt with a light glare on cards. Mouse and pen only, never with reduced motion.
+  var TILT = '.approach__item, .ai-feature, .ai-mini, .skill-group, .columns > div';
+  var tiltCards = document.querySelectorAll(TILT);
+  Array.prototype.forEach.call(tiltCards, function (card) { card.setAttribute('data-tilt', ''); });
+
+  if (finePointer && !reduceMotion) {
+    Array.prototype.forEach.call(tiltCards, function (card) {
+      var raf = 0;
+      card.addEventListener('pointermove', function (event) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          var box = card.getBoundingClientRect();
+          var x = (event.clientX - box.left) / box.width;
+          var y = (event.clientY - box.top) / box.height;
+          card.classList.add('is-tilting');
+          card.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+          card.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+          card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        });
+      });
+      card.addEventListener('pointerleave', function () {
+        card.classList.remove('is-tilting');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  // Reveal sections as they scroll in, siblings staggered. Skipped for reduced motion,
+  // and nothing is hidden unless this script runs.
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var REVEAL = '.section__title, .section__lead, .approach__item, .ai-case, .ai-mini, .project, .career, .skill-group, .columns > div, .contact';
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          revealer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    Array.prototype.forEach.call(document.querySelectorAll(REVEAL), function (el) {
+      var index = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--delay', Math.min(index, 5) * 70 + 'ms');
+      revealer.observe(el);
+    });
+  }
+
   var yearEl = document.querySelector('[data-year]');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();

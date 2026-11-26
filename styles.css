@@ -23,6 +23,9 @@
   --accent-2: #0A8FB0;
   --on-accent: #FFFFFF;
   --shadow: 16 27 45;
+  --sheen: rgb(255 255 255 / 0.85);
+  --glass-alpha: 58%;
+  --orb: 20%;
   color-scheme: light;
 
   --font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -48,6 +51,9 @@
     --accent-2: #38CFEA;
     --on-accent: #0B1222;
     --shadow: 0 0 0;
+    --sheen: rgb(255 255 255 / 0.07);
+    --glass-alpha: 62%;
+    --orb: 26%;
     color-scheme: dark;
   }
 }
@@ -66,6 +72,9 @@
   --accent-2: #38CFEA;
   --on-accent: #0B1222;
   --shadow: 0 0 0;
+  --sheen: rgb(255 255 255 / 0.07);
+  --glass-alpha: 62%;
+  --orb: 26%;
   color-scheme: dark;
 }
 
@@ -1255,6 +1264,253 @@ a:hover {
   font-size: 0.9375rem;
 }
 
+/* Glass and depth
+   One layer on top of the base styles. A fixed field of soft colour sits behind the page so
+   the frosted cards have something to blur. Nothing behind the glass animates, so the blur is
+   painted once rather than every frame. Cards share one shadow scale and one sheen. */
+
+:root {
+  --glass: color-mix(in srgb, var(--surface) var(--glass-alpha), transparent);
+  --glass-strong: color-mix(in srgb, var(--surface) calc(var(--glass-alpha) + 22%), transparent);
+  --glass-line: color-mix(in srgb, var(--ink) 11%, transparent);
+  --blur: 18px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-1: 0 1px 2px rgb(var(--shadow) / 0.06), 0 4px 12px -6px rgb(var(--shadow) / 0.12);
+  --shadow-2: 0 2px 4px rgb(var(--shadow) / 0.05), 0 18px 36px -18px rgb(var(--shadow) / 0.28);
+  --shadow-3: 0 4px 8px rgb(var(--shadow) / 0.06), 0 36px 64px -28px rgb(var(--shadow) / 0.42);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42vmax 42vmax at 8% 6%, color-mix(in srgb, var(--accent) var(--orb), transparent), transparent 70%),
+    radial-gradient(38vmax 38vmax at 96% 34%, color-mix(in srgb, var(--accent-2) var(--orb), transparent), transparent 70%),
+    radial-gradient(46vmax 40vmax at 30% 104%, color-mix(in srgb, var(--accent) calc(var(--orb) * 0.8), transparent), transparent 70%);
+}
+
+/* The frosted surface. Every card below shares it. */
+.site-header,
+.approach__item,
+.ai-case,
+.ai-mini,
+.skill-group,
+.columns > div,
+.career,
+.contact {
+  border: 1px solid var(--glass-line);
+  background-color: var(--glass);
+  box-shadow: inset 0 1px 0 var(--sheen), var(--shadow-2);
+  -webkit-backdrop-filter: saturate(1.5) blur(var(--blur));
+  backdrop-filter: saturate(1.5) blur(var(--blur));
+}
+
+.site-header {
+  border-width: 0 0 1px;
+  box-shadow: inset 0 -1px 0 var(--sheen), var(--shadow-1);
+}
+
+/* Tiles inside a glass card stay translucent but skip a second blur: nested blur costs a lot and looks muddy. */
+.ai-feature,
+.tags li,
+.hero__roles li {
+  border-color: var(--glass-line);
+  background-color: var(--glass-strong);
+  box-shadow: inset 0 1px 0 var(--sheen), var(--shadow-1);
+}
+
+.hero__roles li {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--glass-line));
+}
+
+.approach__item {
+  border-top: 3px solid var(--edge);
+  border-radius: 18px;
+}
+
+.ai-case {
+  border-top: 3px solid var(--accent);
+  background-image: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%);
+  box-shadow: inset 0 1px 0 var(--sheen), var(--shadow-3);
+}
+
+.ai-mini {
+  border-top: 3px solid var(--accent-2);
+  border-radius: 18px;
+}
+
+.skill-group,
+.columns > div {
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: 18px;
+}
+
+.career {
+  padding: clamp(16px, 2.6vw, 32px);
+  border-radius: 20px;
+}
+
+.contact {
+  background-image:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 55%);
+  box-shadow: inset 0 1px 0 var(--sheen), var(--shadow-3);
+}
+
+/* Section titles pick up the accent gradient; the name in the hero goes from ink to accent. */
+.hero__name {
+  background: linear-gradient(120deg, var(--ink) 30%, color-mix(in srgb, var(--accent) 80%, var(--ink)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Buttons: a lit primary, a frosted secondary. */
+.button--primary {
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--accent) 88%, white) 0%, var(--accent) 55%, color-mix(in srgb, var(--accent) 82%, var(--accent-2)) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 14px 28px -14px color-mix(in srgb, var(--accent) 85%, transparent);
+}
+
+.button--primary:hover {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 20px 34px -14px color-mix(in srgb, var(--accent) 90%, transparent);
+  transform: translateY(-2px);
+}
+
+.button--primary:active,
+.button--secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.button--secondary {
+  border-color: var(--glass-line);
+  background-color: var(--glass-strong);
+  box-shadow: inset 0 1px 0 var(--sheen), var(--shadow-1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.button--secondary:hover {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.icon-button,
+.theme-toggle {
+  border-color: var(--glass-line);
+  background-color: var(--glass-strong);
+  box-shadow: inset 0 1px 0 var(--sheen), var(--shadow-1);
+}
+
+/* Hero stack: the layers read as panes of glass. (No backdrop blur here: it would flatten the 3D scene.) */
+.layer {
+  background-color: color-mix(in srgb, var(--surface) 66%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--sheen),
+    0 0 0 6px color-mix(in srgb, var(--edge) 8%, transparent),
+    0 28px 44px -24px rgb(var(--shadow) / 0.5);
+}
+
+.layer--product {
+  background-color: color-mix(in srgb, var(--surface) 90%, transparent);
+}
+
+/* 3D tilt. main.js sets --rx/--ry from the pointer and --gx/--gy for the glare; without it, cards just lift. */
+[data-tilt] {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.16), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt]:hover {
+    --lift: -4px;
+    box-shadow: inset 0 1px 0 var(--sheen), var(--shadow-3);
+  }
+
+  [data-tilt]:hover::after {
+    opacity: 1;
+  }
+
+  [data-tilt].is-tilting {
+    transition: transform 0.12s linear, box-shadow 0.45s var(--ease-out);
+  }
+}
+
+/* Scroll reveal. main.js marks the elements, so without it nothing is hidden; skipped for reduced motion.
+   The transition list keeps the tilt's transform and shadow timing for cards that do both. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+      opacity 0.7s var(--ease-out) var(--delay, 0ms),
+      translate 0.7s var(--ease-out) var(--delay, 0ms),
+      transform 0.45s var(--ease-out),
+      box-shadow 0.45s var(--ease-out);
+  }
+
+  [data-reveal].is-in {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Small screens: lighter blur keeps scrolling smooth on phones. */
+@media (max-width: 760px) {
+  :root {
+    --blur: 12px;
+  }
+
+  .site-nav {
+    background-color: var(--glass-strong);
+    -webkit-backdrop-filter: saturate(1.5) blur(18px);
+    backdrop-filter: saturate(1.5) blur(18px);
+  }
+}
+
+/* Browsers without backdrop-filter get near-solid cards so text keeps its contrast. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass: color-mix(in srgb, var(--surface) 94%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt] {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--surface);
+    --glass-strong: var(--surface);
+  }
+
+  body::before {
+    display: none;
+  }
+}
+
 /* Responsive */
 
 @media (max-width: 1100px) {
@@ -1291,6 +1547,50 @@ a:hover {
   }
 }
 
+.site-nav a {
+  white-space: nowrap;
+}
+
+/* Tablets and phones: six section links no longer fit beside the name, so they fold into a menu. */
+@media (max-width: 900px) {
+  .site-header__inner {
+    gap: 10px;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    padding: 8px var(--gutter) 16px;
+    border-bottom: 1px solid var(--glass-line);
+    background-color: var(--glass-strong);
+    box-shadow: var(--shadow-3);
+    -webkit-backdrop-filter: saturate(1.5) blur(18px);
+    backdrop-filter: saturate(1.5) blur(18px);
+  }
+
+  .site-header.is-open .site-nav {
+    display: block;
+  }
+
+  .site-nav ul {
+    display: grid;
+    gap: 2px;
+  }
+
+  .site-nav a {
+    padding: 12px 8px;
+    font-size: 1.0625rem;
+    color: var(--ink);
+  }
+}
+
 /* Phones: the section links fold into a menu. */
 @media (max-width: 760px) {
   :root {
@@ -1313,7 +1613,6 @@ a:hover {
     display: none;
     padding: 8px var(--gutter) 16px;
     border-bottom: 1px solid var(--rule);
-    background: var(--paper);
     box-shadow: 0 24px 30px -24px rgb(var(--shadow) / 0.35);
   }
 
@@ -1432,5 +1731,20 @@ a:hover {
   .frame,
   .stack__scene {
     transition: none;
+  }
+}
+
+/* Very large screens (QHD and up): scale type and the content width up a step so the page doesn't float small in the middle. */
+@media (min-width: 2200px) {
+  html {
+    font-size: 112.5%;
+  }
+
+  :root {
+    --wrap: 1480px;
+  }
+
+  .stack {
+    --size: 1.22;
   }
 }
