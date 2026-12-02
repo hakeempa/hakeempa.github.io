@@ -648,8 +648,13 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
+  gap: 12px;
   margin-top: 30px;
+}
+
+.actions .button {
+  padding-inline: 16px;
+  font-size: 0.9375rem;
 }
 
 .button {
@@ -687,6 +692,18 @@ a:hover {
 .button--secondary:hover {
   background: var(--ink);
   color: var(--paper);
+}
+
+.button__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .quiet-link {

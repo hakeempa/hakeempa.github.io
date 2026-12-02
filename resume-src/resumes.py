@@ -45,7 +45,7 @@ def role(key, bullets=None):
 VOFOX = {'title': CURRENT_TITLE, 'dates': 'May 2019 - Present', 'org': 'Vofox Solutions Pvt. Ltd., Kochi, Kerala'}
 
 HRMS = {
-    'name': 'Vofox HRMS - AI-Enabled HR Platform',
+    'name': 'AI-Enabled HR Platform (HRMS)',
     'meta': 'Business Analyst and AI Engineer | Generative AI, LLM, Azure OpenAI, Prompt Engineering',
     'bullets': [
         'Built AI resume parsing that extracts candidate details from uploaded resumes into structured fields, removing manual data entry for HR.',
@@ -58,6 +58,15 @@ HRMS = {
 
 HRMS_SHORT = dict(HRMS, meta='Business Analyst and AI Engineer | Generative AI, LLM, Azure OpenAI, Node.js, REST APIs',
                   bullets=HRMS['bullets'][:3])
+
+SDLC = {
+    'name': 'AI-Powered SDLC Automation Platform',
+    'meta': 'AI Agents | Multi-LLM Integration, GitHub, Jira, Human-in-the-Loop Approvals',
+    'bullets': [
+        'Built a platform that streamlines the software development lifecycle through intelligent agents, orchestrating requirement analysis, implementation planning, code development, codebase impact analysis, automated QA testing, review and deployment workflows.',
+        'Integrated multiple LLMs with GitHub and Jira, and added human-in-the-loop approvals, helping development teams improve productivity, software quality and delivery efficiency.',
+    ],
+}
 
 STANDBY = {
     'name': 'StandbyTraveller - Serverless QA Environment',
@@ -104,6 +113,7 @@ RESUMES = [
         ],
         'projects': [
             HRMS,
+            SDLC,
             STANDBY,
             {'name': 'Harris Health Arc - Connected Health Record Platform', 'site': 'harrisarc.health',
              'meta': 'Angular, TypeScript, Node.js, Docker, Augment Code',
@@ -131,7 +141,7 @@ RESUMES = [
             ('Frontend', 'Angular, React, TypeScript, JavaScript (ES6+), RxJS, NGXS, HTML5, CSS3, SCSS, Bootstrap 5, PrimeNG, Kendo UI, Storybook, Vue.js, jQuery, AJAX'),
             ('Architecture and Practices', 'Single-Page Applications (SPA), Component-Based Architecture, Reusable UI Components, State Management, Responsive Web Design, REST API Integration, Agile/Scrum, Debugging, Code Refactoring'),
             ('AI-Driven Development', 'Claude Code, Augment Code, Azure OpenAI, Prompt Engineering, Generative AI features (resume parsing, voice assistant, AI form-filling)'),
-            ('Backend and Platforms', 'NestJS, Node.js, Express.js, PHP, CodeIgniter, C#, .NET Core, Magento, WordPress, OpenCart, Salesforce'),
+            ('Backend and Platforms', 'NestJS, Node.js, Express.js, PHP, Python (Basic), CodeIgniter, C#, .NET Core, Magento, WordPress, OpenCart, Salesforce'),
             ('Databases and Tools', 'MySQL, PostgreSQL, SQL, Git, Azure DevOps, Docker, Jira, SVN, Linux (Ubuntu)'),
             ('Leadership', 'Team Leadership, Forward Deployed Engineering, Stakeholder Management, Mentoring and Training'),
             ('Domain', 'Healthcare IT, FHIR, Clinical Education, E-commerce, SaaS, SEO'),
@@ -181,7 +191,7 @@ RESUMES = [
                     'prompt engineering, and leads an Agile/Scrum development team.'),
         'skills': [
             ('Frontend', 'Angular, React, TypeScript, JavaScript (ES6+), RxJS, NGXS, HTML5, CSS3, SCSS, Bootstrap 5, PrimeNG, Kendo UI, Storybook, Vue.js, jQuery, AJAX'),
-            ('Backend and APIs', 'NestJS, Node.js, Express.js, REST APIs, PHP, CodeIgniter, Smarty, C#, .NET Core'),
+            ('Backend and APIs', 'NestJS, Node.js, Express.js, REST APIs, PHP, CodeIgniter, Smarty, Python (Basic), C#, .NET Core'),
             ('Databases, Cloud and DevOps', 'MySQL, PostgreSQL, SQL, AWS Lambda, API Gateway, S3, CloudFront, Docker, Git, Azure DevOps, SVN, Linux (Ubuntu), Jira'),
             ('AI-Driven Development', 'Claude Code, Augment Code, Azure OpenAI, Prompt Engineering, Generative AI features (resume parsing, voice assistant, AI form-filling)'),
             ('Platforms and CMS', 'Magento, WordPress, OpenCart, Salesforce'),
