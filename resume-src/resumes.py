@@ -79,7 +79,7 @@ RESUMES = [
                     'Hands-on with Azure OpenAI, prompt engineering, Node.js, NestJS and AWS serverless; works AI-driven with '
                     'Claude Code and Augment Code, and leads an Agile development team.'),
         'skills': [
-            ('Applied AI / ML', 'Generative AI, Large Language Models (LLM), Azure OpenAI, Prompt Engineering, Intelligent Workflows, AI Resume Parsing, Voice Assistant, AI Form-Filling, Human-in-the-Loop Review'),
+            ('Applied AI / ML', 'Generative AI, Large Language Models (LLM), Azure OpenAI, Prompt Engineering, Python (Basic), Intelligent Workflows, AI Resume Parsing, Voice Assistant, AI Form-Filling, Human-in-the-Loop Review'),
             ('AI-Driven Development', 'Claude Code, Augment Code, AI-assisted development, debugging and refactoring'),
             ('Process Transformation', 'Workflow Discovery, Current-State and Future-State Process Mapping, Workflow Redesign, Process Simplification, Requirement Gathering, Stakeholder Workshops, Exceptions and Escalation Paths, Process Controls'),
             ('Business Analysis', 'Functional and Technical Requirements, User Stories, Acceptance Criteria, Requirement Breakdown, UI Prototyping, Workflow Diagrams, Backlog Refinement'),
